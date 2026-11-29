@@ -1,0 +1,7 @@
+{
+    "files.autoSaveWhenNoErrors": false,
+    "js/ts.preferences.organizeImports": {
+    
+    },
+    "js/ts.suggest.autoImports": true
+}
