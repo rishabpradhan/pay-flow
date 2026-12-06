@@ -16,7 +16,7 @@ export class AuthService{
     private readonly tokenService = inject(TokenService);
     private readonly apiEndpoints =  Apiendpoints;
 
-   signUpRequest(request: SignupRequest): Observable<GenericApiResponse<TokenResponse>>{
+   signUpRequest(request:any): Observable<GenericApiResponse<TokenResponse>>{
     return this.http.post<GenericApiResponse<TokenResponse>>(`${this.apiUrl}/${this.apiEndpoints.signup}`, request,{
         withCredentials: true
     })
