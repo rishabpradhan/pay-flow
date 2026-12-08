@@ -6,20 +6,22 @@ import { provideClientHydration, withEventReplay } from '@angular/platform-brows
 import { AuthService } from './core/auth/auth-service';
 import { catchError, firstValueFrom, of, tap, timeout } from 'rxjs';
 import { provideHttpClient, withFetch, withInterceptors } from '@angular/common/http';
-import { AuthInterceptor, logInterceptor } from './core/auth/auth-interceptor';
+import { AuthInterceptor } from './core/auth/auth-interceptor';
 import { providePrimeNG } from 'primeng/config';
 import Aura from '@primeuix/themes/aura';
 import { TokenService } from './core/auth/token-service/token-service';
 import { isPlatformBrowser } from '@angular/common';
+import { MessageService } from 'primeng/api';
 
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes), 
+    MessageService,
     provideClientHydration(withEventReplay()),
     provideHttpClient(withFetch(),
-      withInterceptors([logInterceptor,AuthInterceptor])),
+      withInterceptors([AuthInterceptor])),
    provideAppInitializer(() => {
   const platformId = inject(PLATFORM_ID);
   const authService = inject(AuthService);

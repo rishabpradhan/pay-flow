@@ -5,10 +5,7 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { AuthService } from '../../auth/auth-service';
 import { response, Router } from 'express';
 import { MessageService } from 'primeng/api';
-import { RouterLink } from '@angular/router';
 import { FormGroupComponent } from '../../shared/form-group-component/form-group-component';
-import { HttpErrorResponse } from '@angular/common/http';
-import { error } from 'console';
 
 @Component({
   selector: 'app-user-signup-component',
@@ -16,20 +13,26 @@ import { error } from 'console';
     ReactiveFormsModule,
     ToastModule,
     InputTextModule,
-  ],
+    FormGroupComponent,
+],
   templateUrl: './user-signup-component.html',
   styleUrl: './user-signup-component.css',
+  standalone: true
 })
 export class UserSignupComponent {
-  private readonly authService = inject(AuthService);
-  private readonly router = inject( Router);
-  private readonly messageService = inject(MessageService);
 
   readonly submitting = signal(false);
   //TODO: for mfa based authentication
 
-  userForm!:FormBuilder
+  constructor(
+    private readonly messageService : MessageService,
+    private readonly authService: AuthService,
+  ){
 
+  }
+  
+
+  private userForm = inject(FormBuilder)
   readonly form = this.userForm.group({
     firstName:['', Validators.required],
     middleName:[''],

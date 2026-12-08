@@ -25,6 +25,7 @@ export interface GenericApiResponse<T>{
 
 export interface TokenResponse{
     accessToken: string;
+    refreshToken:string;
     expiresIn: number;
     
 }

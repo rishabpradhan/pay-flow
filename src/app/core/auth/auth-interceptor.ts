@@ -76,12 +76,6 @@ import { nextTick } from "process";
 
 //fixing angular ssr error
 
-
-export const logInterceptor: HttpInterceptorFn = (req, next) => {
-  console.log('START', req.method, req.url);
-  return next(req).pipe(finalize(() => console.log('END', req.method, req.url)));
-};
-
 let refresh$: Observable<string>| null = null;
 const AuthEnpoints = ["/api/v1/signup", "/api/v1/signin", "/api/v1/refresh"];
 const isAuthUrl = (url: string) => AuthEnpoints.some((u) => url.includes(u));

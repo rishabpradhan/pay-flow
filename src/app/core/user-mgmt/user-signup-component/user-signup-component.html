@@ -1,3 +1,32 @@
-<div class="min-h-screen">
+<div class="min-h-screen flex items-center justify-center bg-slate-50 px-4">
+    <div class="w-full max-w-sm">
+        <h1 class="text-2xl font-semibold text-slate-900 mb-1">Sign up</h1>
+        <form [formGroup]="form" (ngSubmit)="onSubmit()" class="space-y-4">
+            <app-form-group-component label="First Name" for="firstEmail" [control]="form.controls.email">
+                <input
+                pInputText
+                id="firstName"
+                type="firstName"
+                formControlName="firstName"
+                class="w-full" 
+                />
+                
+            </app-form-group-component>
+            <app-form-group-component label="Email" for="email" [control]="form.controls.email" >
+                <input
+                pInputText
+                id="email"
+                type="email"
+                formControlName="email"
+                class="w-full" 
+                />
+
+            </app-form-group-component>
+            <app-form-group-component>
+
+            </app-form-group-component>
+        </form>
+
+    </div>
 
 </div>
