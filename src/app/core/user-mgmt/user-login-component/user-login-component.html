@@ -1,1 +1,216 @@
-<p>user-login-component works!</p>
+
+<div class="min-h-screen flex items-center justify-center bg-slate-100 p-4 lg:p-8">
+
+    <div class="grid w-full max-w-6xl min-h-[650px] overflow-hidden rounded-2xl bg-white shadow-2xl lg:grid-cols-[0.85fr_1.15fr]">
+
+        <!-- LEFT: LOGIN loginForm -->
+        <div class="flex flex-col px-8 py-10 sm:px-12 lg:px-14">
+
+            <!-- BRAND -->
+            <div class="mb-16">
+                <a routerLink="/" class="inline-flex items-center gap-2">
+                    <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600 text-xl font-bold text-white">
+                        P
+                    </div>
+                    <span class="text-2xl font-bold tracking-tight text-slate-900">
+                        PayFlow
+                    </span>
+                </a>
+            </div>
+
+            <!-- HEADING -->
+            <div class="mb-8">
+                <h1 class="text-3xl font-bold tracking-tight text-slate-900">
+                    Welcome back
+                </h1>
+                <p class="mt-2 text-sm text-slate-500">
+                    Sign in to access your account and manage your payments.
+                </p>
+            </div>
+
+            <!-- loginForm -->
+            <form
+            [formGroup]="loginForm"
+                (ngSubmit)="login()"
+                class="space-y-5"
+            >
+
+                <app-form-group-component
+                    label="Email address"
+                    for="email"
+                    [control]="loginForm.controls.email"
+                >
+                    <input
+                        pInputText
+                        id="email"
+                        type="email"
+                        loginFormControlName="email"
+                        placeholder="you@example.com"
+                        autocomplete="email"
+                        class="w-full"
+                    />
+                </app-form-group-component>
+
+                <app-form-group-component
+                    label="Password"
+                    for="password"
+                    [control]="loginForm.controls.password"
+                >
+                    <input
+                        pInputText
+                        id="password"
+                        type="password"
+                        loginFormControlName="password"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        class="w-full"
+                    />
+                </app-form-group-component>
+
+                <!-- FORGOT PASSWORD -->
+                <div class="flex justify-end">
+                    <a
+                        routerLink="/forgot-password"
+                        class="text-sm font-medium text-blue-600 hover:text-blue-700"
+                    >
+                        Forgot password?
+                    </a>
+                </div>
+
+                <!-- SUBMIT -->
+                <button
+                    type="submit"
+                    [disabled]="loginForm.invalid"
+                    class="w-full rounded-lg bg-blue-600 px-5 py-3 text-sm font-semibold text-white shadow-md shadow-blue-600/20 transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                    Sign in
+                </button>
+
+            </form>
+
+            <!-- SIGN UP LINK -->
+            <div class="mt-8 text-center text-sm text-slate-500">
+                Don't have an account?
+                <a
+                    routerLink="/signin"
+                    class="font-semibold text-blue-600 hover:text-blue-700"
+                >
+                    Create an account
+                </a>
+            </div>
+
+            <!-- FOOTER -->
+            <div class="mt-auto pt-12 text-xs text-slate-400">
+                © 2026 PayFlow. All rights reserved.
+            </div>
+
+        </div>
+
+        <!-- RIGHT: CSS-BASED PAYMENT VISUAL -->
+        <div class="relative hidden overflow-hidden bg-gradient-to-br from-blue-950 via-blue-800 to-blue-600 p-12 lg:flex lg:flex-col lg:justify-between">
+
+            <!-- BACKGROUND DECORATION -->
+            <div class="absolute -right-32 -top-32 h-96 w-96 rounded-full bg-blue-400/20 blur-3xl"></div>
+            <div class="absolute -bottom-40 -left-20 h-96 w-96 rounded-full bg-cyan-400/20 blur-3xl"></div>
+
+            <!-- TOP TEXT -->
+            <div class="relative z-10">
+                <span class="rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-medium tracking-wider text-blue-100">
+                    SMARTER PAYMENTS
+                </span>
+
+                <h2 class="mt-8 max-w-md text-4xl font-bold leading-tight text-white">
+                    Your money.
+                    <span class="text-cyan-300">Your control.</span>
+                    Your future.
+                </h2>
+
+                <p class="mt-4 max-w-md text-sm leading-7 text-blue-100/80">
+                    A smarter way to manage your money, track transactions,
+                    and stay in control of your finances.
+                </p>
+            </div>
+
+            <!-- PAYMENT CARD ILLUSTRATION -->
+            <div class="relative z-10 mx-auto w-full max-w-md">
+
+                <!-- FLOATING BALANCE -->
+                <div class="absolute -right-4 -top-12 z-20 rounded-xl border border-white/20 bg-white/10 p-4 shadow-xl backdrop-blur-xl sm:-right-8">
+                    <p class="text-xs text-blue-100">Total balance</p>
+                    <p class="mt-1 text-2xl font-bold text-white">
+                        $12,450.00
+                    </p>
+                    <span class="mt-2 inline-block text-xs text-emerald-300">
+                        ↑ 12.5% this month
+                    </span>
+                </div>
+
+                <!-- MAIN CARD -->
+                <div class="rounded-2xl border border-white/20 bg-gradient-to-br from-white/20 to-white/5 p-7 shadow-2xl backdrop-blur-xl">
+
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm font-medium text-white/80">
+                            PayFlow Card
+                        </span>
+                        <span class="text-xl font-bold italic text-white">
+                            VISA
+                        </span>
+                    </div>
+
+                    <div class="my-12 text-2xl tracking-[0.25em] text-white">
+                        •••• •••• •••• 4582
+                    </div>
+
+                    <div class="flex items-end justify-between">
+                        <div>
+                            <p class="text-xs text-blue-100/70">CARD HOLDER</p>
+                            <p class="mt-1 text-sm font-medium text-white">
+                                YOUR NAME
+                            </p>
+                        </div>
+                        <div>
+                            <p class="text-xs text-blue-100/70">EXPIRES</p>
+                            <p class="mt-1 text-sm font-medium text-white">
+                                12/28
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TRANSACTION ACTIVITY -->
+                <div class="mt-5 rounded-xl border border-white/20 bg-white/10 p-4 backdrop-blur-xl">
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm font-medium text-white">
+                            Recent activity
+                        </span>
+                        <span class="text-xs text-blue-100">
+                            View all
+                        </span>
+                    </div>
+
+                    <div class="mt-4 flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <div class="flex h-9 w-9 items-center justify-center rounded-full bg-white/15 text-white">
+                                <span>↗</span>
+                            </div>
+                            <div>
+                                <p class="text-sm font-medium text-white">Online payment</p>
+                                <p class="text-xs text-blue-100/70">Today</p>
+                            </div>
+                        </div>
+                        <span class="text-sm font-semibold text-white">-$45.00</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- BOTTOM -->
+            <div class="relative z-10 flex items-center justify-between text-xs text-blue-100/70">
+                <span>Secure payments. Simplified.</span>
+                <span>Privacy · Security · Support</span>
+            </div>
+
+        </div>
+
+    </div>
+</div>

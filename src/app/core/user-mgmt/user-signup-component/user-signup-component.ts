@@ -6,6 +6,7 @@ import { AuthService } from '../../auth/auth-service';
 import { response, Router } from 'express';
 import { MessageService } from 'primeng/api';
 import { FormGroupComponent } from '../../shared/form-group-component/form-group-component';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-user-signup-component',
@@ -14,6 +15,7 @@ import { FormGroupComponent } from '../../shared/form-group-component/form-group
     ToastModule,
     InputTextModule,
     FormGroupComponent,
+    RouterLink
 ],
   templateUrl: './user-signup-component.html',
   styleUrl: './user-signup-component.css',
@@ -65,7 +67,7 @@ export class UserSignupComponent {
           severity:'success',
           summary:'Signed In',
           life:3000,
-          detail:'User Signed Successfully'
+          detail:response.message
         })
       },
       error:(err)=>{

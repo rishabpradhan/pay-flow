@@ -1,9 +1,13 @@
 export interface SignupRequest {
-    fullName: string;
+    firstName: string;
+    middleName: string;
+    lastName: string;
+    addressLine1: string;
+    addressLine2: string;
     email: string;
-    phoneNumber: string;
+    phoneNumber1: string;
+    phoneNumber2: string
     password: string;
-    confirmPassword: string;
 
 }
 

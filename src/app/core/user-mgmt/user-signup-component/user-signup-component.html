@@ -1,32 +1,355 @@
-<div class="min-h-screen flex items-center justify-center bg-slate-50 px-4">
-    <div class="w-full max-w-sm">
-        <h1 class="text-2xl font-semibold text-slate-900 mb-1">Sign up</h1>
-        <form [formGroup]="form" (ngSubmit)="onSubmit()" class="space-y-4">
-            <app-form-group-component label="First Name" for="firstEmail" [control]="form.controls.email">
-                <input
-                pInputText
-                id="firstName"
-                type="firstName"
-                formControlName="firstName"
-                class="w-full" 
-                />
-                
-            </app-form-group-component>
-            <app-form-group-component label="Email" for="email" [control]="form.controls.email" >
-                <input
-                pInputText
-                id="email"
-                type="email"
-                formControlName="email"
-                class="w-full" 
-                />
 
-            </app-form-group-component>
-            <app-form-group-component>
+<div class="min-h-screen flex items-center justify-center bg-slate-100 p-4 lg:p-8">
 
-            </app-form-group-component>
-        </form>
+    <div class="grid w-full max-w-7xl overflow-hidden rounded-2xl bg-white shadow-2xl lg:grid-cols-[1.15fr_0.85fr]">
+
+        <!-- LEFT: SIGNUP FORM -->
+        <div class="px-8 py-10 sm:px-12 lg:px-14">
+
+            <!-- BRAND -->
+            <div class="mb-10">
+                <a routerLink="/" class="inline-flex items-center gap-2">
+                    <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600 text-xl font-bold text-white">
+                        P
+                    </div>
+                    <span class="text-2xl font-bold tracking-tight text-slate-900">
+                        PayFlow
+                    </span>
+                </a>
+            </div>
+
+            <!-- HEADING -->
+            <div class="mb-8">
+                <h1 class="text-3xl font-bold tracking-tight text-slate-900">
+                    Create your account
+                </h1>
+
+                <p class="mt-2 text-sm text-slate-500">
+                    Join PayFlow and start managing your payments securely.
+                </p>
+            </div>
+
+            <!-- FORM -->
+            <form
+                [formGroup]="form"
+                (ngSubmit)="onSubmit()"
+                class="space-y-7"
+            >
+
+                <!-- PERSONAL INFORMATION -->
+                <section>
+                    <div class="mb-4 flex items-center gap-2">
+                        <div class="h-7 w-1 rounded-full bg-blue-600"></div>
+                        <h2 class="text-sm font-semibold text-slate-800">
+                            Personal information
+                        </h2>
+                    </div>
+
+                    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+
+                        <app-form-group-component
+                            label="First name"
+                            for="firstName"
+                            [control]="form.controls.firstName"
+                        >
+                            <input
+                                pInputText
+                                id="firstName"
+                                type="text"
+                                formControlName="firstName"
+                                placeholder="John"
+                                autocomplete="given-name"
+                                class="w-full"
+                            />
+                        </app-form-group-component>
+
+                        <app-form-group-component
+                            label="Middle name"
+                            for="middleName"
+                            [control]="form.controls.middleName"
+                        >
+                            <input
+                                pInputText
+                                id="middleName"
+                                type="text"
+                                formControlName="middleName"
+                                placeholder="Michael"
+                                autocomplete="additional-name"
+                                class="w-full"
+                            />
+                        </app-form-group-component>
+
+                        <div class="sm:col-span-2">
+                            <app-form-group-component
+                                label="Last name"
+                                for="lastName"
+                                [control]="form.controls.lastName"
+                            >
+                                <input
+                                    pInputText
+                                    id="lastName"
+                                    type="text"
+                                    formControlName="lastName"
+                                    placeholder="Doe"
+                                    autocomplete="family-name"
+                                    class="w-full"
+                                />
+                            </app-form-group-component>
+                        </div>
+
+                    </div>
+                </section>
+
+                <!-- CONTACT INFORMATION -->
+                <section>
+                    <div class="mb-4 flex items-center gap-2">
+                        <div class="h-7 w-1 rounded-full bg-blue-600"></div>
+                        <h2 class="text-sm font-semibold text-slate-800">
+                            Contact information
+                        </h2>
+                    </div>
+
+                    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+
+                        <div class="sm:col-span-2">
+                            <app-form-group-component
+                                label="Email address"
+                                for="email"
+                                [control]="form.controls.email"
+                            >
+                                <input
+                                    pInputText
+                                    id="email"
+                                    type="email"
+                                    formControlName="email"
+                                    placeholder="you@example.com"
+                                    autocomplete="email"
+                                    class="w-full"
+                                />
+                            </app-form-group-component>
+                        </div>
+
+                        <app-form-group-component
+                            label="Primary phone number"
+                            for="phoneNumber1"
+                            [control]="form.controls.phoneNumber1"
+                        >
+                            <input
+                                pInputText
+                                id="phoneNumber1"
+                                type="tel"
+                                formControlName="phoneNumber1"
+                                placeholder="+977 98XXXXXXXX"
+                                autocomplete="tel"
+                                class="w-full"
+                            />
+                        </app-form-group-component>
+
+                        <app-form-group-component
+                            label="Secondary phone number"
+                            for="phoneNumber2"
+                            [control]="form.controls.phoneNumber2"
+                        >
+                            <input
+                                pInputText
+                                id="phoneNumber2"
+                                type="tel"
+                                formControlName="phoneNumber2"
+                                placeholder="Optional"
+                                class="w-full"
+                            />
+                        </app-form-group-component>
+
+                    </div>
+                </section>
+
+                <!-- ADDRESS INFORMATION -->
+                <section>
+                    <div class="mb-4 flex items-center gap-2">
+                        <div class="h-7 w-1 rounded-full bg-blue-600"></div>
+                        <h2 class="text-sm font-semibold text-slate-800">
+                            Address information
+                        </h2>
+                    </div>
+
+                    <div class="space-y-4">
+
+                        <app-form-group-component
+                            label="Address line 1"
+                            for="addressLine1"
+                            [control]="form.controls.addressLine1"
+                        >
+                            <input
+                                pInputText
+                                id="addressLine1"
+                                type="text"
+                                formControlName="addressLine1"
+                                placeholder="Street address, house number"
+                                autocomplete="address-line1"
+                                class="w-full"
+                            />
+                        </app-form-group-component>
+
+                        <app-form-group-component
+                            label="Address line 2"
+                            for="addressLine2"
+                            [control]="form.controls.addressLine2"
+                        >
+                            <input
+                                pInputText
+                                id="addressLine2"
+                                type="text"
+                                formControlName="addressLine2"
+                                placeholder="Apartment, area, landmark (optional)"
+                                autocomplete="address-line2"
+                                class="w-full"
+                            />
+                        </app-form-group-component>
+
+                    </div>
+                </section>
+
+                <!-- ACCOUNT SECURITY -->
+                <section>
+                    <div class="mb-4 flex items-center gap-2">
+                        <div class="h-7 w-1 rounded-full bg-blue-600"></div>
+                        <h2 class="text-sm font-semibold text-slate-800">
+                            Account security
+                        </h2>
+                    </div>
+
+                    <app-form-group-component
+                        label="Password"
+                        for="password"
+                        [control]="form.controls.password"
+                    >
+                        <input
+                            pInputText
+                            id="password"
+                            type="password"
+                            formControlName="password"
+                            placeholder="Create a strong password"
+                            autocomplete="new-password"
+                            class="w-full"
+                        />
+                    </app-form-group-component>
+
+                    <p class="mt-2 text-xs leading-5 text-slate-400">
+                        Use at least 8 characters, including uppercase,
+                        lowercase, and numbers.
+                    </p>
+                </section>
+
+                <!-- SUBMIT -->
+                <div class="space-y-4 pt-2">
+
+                    <button
+                        type="submit"
+                        [disabled]="form.invalid"
+                        class="w-full rounded-lg bg-blue-600 px-5 py-3 text-sm font-semibold text-white shadow-md shadow-blue-600/20 transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
+                    >
+                        Create account
+                    </button>
+
+                    <p class="text-center text-sm text-slate-500">
+                        Already have an account?
+                        <a
+                            routerLink="/login"
+                            class="font-semibold text-blue-600 hover:text-blue-700"
+                        >
+                            Sign in
+                        </a>
+                    </p>
+
+                </div>
+
+            </form>
+
+            <!-- FOOTER -->
+            <div class="mt-10 border-t border-slate-100 pt-5 text-center text-xs text-slate-400">
+                © 2026 PayFlow. All rights reserved.
+            </div>
+
+        </div>
+
+        <!-- RIGHT: BRANDING PANEL -->
+        <div class="relative hidden overflow-hidden bg-gradient-to-br from-blue-950 via-blue-800 to-blue-600 p-12 lg:flex lg:flex-col lg:justify-between">
+
+            <!-- DECORATIVE CIRCLES -->
+            <div class="absolute -right-32 -top-32 h-96 w-96 rounded-full bg-blue-400/20 blur-3xl"></div>
+            <div class="absolute -bottom-40 -left-20 h-96 w-96 rounded-full bg-cyan-400/20 blur-3xl"></div>
+
+            <!-- TOP CONTENT -->
+            <div class="relative z-10">
+                <span class="rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-medium tracking-wider text-blue-100">
+                    YOUR FINANCIAL JOURNEY
+                </span>
+
+                <h2 class="mt-8 max-w-md text-4xl font-bold leading-tight text-white">
+                    One account.
+                    <span class="text-cyan-300">Endless possibilities.</span>
+                </h2>
+
+                <p class="mt-5 max-w-md text-sm leading-7 text-blue-100/80">
+                    Experience secure, simple, and seamless digital
+                    payments. Everything you need to manage your
+                    money in one place.
+                </p>
+            </div>
+
+            <!-- FEATURE CARDS -->
+            <div class="relative z-10 space-y-4">
+
+                <div class="flex items-center gap-4 rounded-xl border border-white/15 bg-white/10 p-5 backdrop-blur-xl">
+                    <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-cyan-400/20 text-2xl text-cyan-200">
+                        ↗
+                    </div>
+                    <div>
+                        <h3 class="text-sm font-semibold text-white">
+                            Fast transactions
+                        </h3>
+                        <p class="mt-1 text-xs text-blue-100/70">
+                            Make payments with ease and speed.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-4 rounded-xl border border-white/15 bg-white/10 p-5 backdrop-blur-xl">
+                    <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-cyan-400/20 text-2xl text-cyan-200">
+                        ◈
+                    </div>
+                    <div>
+                        <h3 class="text-sm font-semibold text-white">
+                            Secure account
+                        </h3>
+                        <p class="mt-1 text-xs text-blue-100/70">
+                            Your account security comes first.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-4 rounded-xl border border-white/15 bg-white/10 p-5 backdrop-blur-xl">
+                    <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-cyan-400/20 text-2xl text-cyan-200">
+                        ◎
+                    </div>
+                    <div>
+                        <h3 class="text-sm font-semibold text-white">
+                            Complete control
+                        </h3>
+                        <p class="mt-1 text-xs text-blue-100/70">
+                            Manage your financial activities easily.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- BOTTOM -->
+            <div class="relative z-10 text-xs text-blue-100/70">
+                Secure payments. Simplified.
+            </div>
+
+        </div>
 
     </div>
-
 </div>
