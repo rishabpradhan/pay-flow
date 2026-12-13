@@ -18,7 +18,6 @@ export class AuthService{
 
    signUpRequest(request:any): Observable<GenericApiResponse<TokenResponse>>{
     return this.http.post<GenericApiResponse<TokenResponse>>(`${this.apiUrl}/${this.apiEndpoints.signup}`, request,{
-        withCredentials: true
     })
     .pipe(tap((res) => this.tokenService.setAccessToken(res.data.accessToken)));
 
@@ -26,7 +25,6 @@ export class AuthService{
 
    loginRequest(request: LoginRequest): Observable<GenericApiResponse<TokenResponse>>{
     return this.http.post<GenericApiResponse<TokenResponse>>(`${this.apiUrl}/${this.apiEndpoints.login}`, request ,{
-        withCredentials: true
     })
     .pipe(tap((res => this.tokenService.setAccessToken(res.data.accessToken))));
 

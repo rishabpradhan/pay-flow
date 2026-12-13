@@ -1,4 +1,4 @@
-import { Component, inject, Inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { EmailValidator, FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { InputText, InputTextModule } from 'primeng/inputtext';
 import { ToastModule } from 'primeng/toast';

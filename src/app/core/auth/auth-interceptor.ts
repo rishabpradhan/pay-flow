@@ -3,10 +3,10 @@ import { inject, Injectable, PLATFORM_ID } from "@angular/core";
 import {TokenService} from "../auth/token-service/token-service";
 import {AuthService} from "../auth/auth-service"
 import { BehaviorSubject, catchError, filter, finalize, map, Observable, share, shareReplay, switchMap, take, tap, throwError } from "rxjs";
-import { Router } from "express";
 import { symlink } from "fs";
 import { isPlatformBrowser } from "@angular/common";
 import { nextTick } from "process";
+import { Router } from "@angular/router";
 
 
 
@@ -77,8 +77,13 @@ import { nextTick } from "process";
 //fixing angular ssr error
 
 let refresh$: Observable<string>| null = null;
-const AuthEnpoints = ["/api/v1/signup", "/api/v1/signin", "/api/v1/refresh"];
-const isAuthUrl = (url: string) => AuthEnpoints.some((u) => url.includes(u));
+const AuthEndpoints = [
+  '/api/v1/login',
+  '/api/v1/signup',
+  '/api/v1/refresh-token',
+  '/api/v1/logout'
+];
+const isAuthUrl = (url: string) => AuthEndpoints.some((u) => url.includes(u));
 
   const withToken = (req:HttpRequest<unknown>, token:string):HttpRequest<unknown>=>{
     return req.clone({
