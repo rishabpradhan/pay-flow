@@ -6,6 +6,9 @@ import { AuthService } from '../../auth/auth-service';
 import { MessageService } from 'primeng/api';
 import { FormGroupComponent } from '../../shared/form-group-component/form-group-component';
 import { RouterLink } from '@angular/router';
+import { GenericApiResponse } from '../../shared/api-response';
+import { TokenService } from '../../auth/token-service/token-service';
+import { Router } from '@angular/router'
 
 @Component({
   selector: 'app-user-signup-component',
@@ -28,9 +31,11 @@ export class UserSignupComponent {
   constructor(
     private readonly messageService : MessageService,
     private readonly authService: AuthService,
+    private readonly tokenService: TokenService,
   ){
 
   }
+  private router = inject(Router)
   
 
   private userForm = inject(FormBuilder)
@@ -46,20 +51,16 @@ export class UserSignupComponent {
     password:['',Validators.required]
   })
 
-  setRequest(){
-    const userData = this.form.getRawValue();
-
-  }
 
   onSubmit():void{
+    this.submitting.set(true);
     if(this.form.invalid){
       this.form.markAllAsTouched();
       return ;
 
     }
-
-    this.submitting.set(true);
-    this.authService.signUpRequest(this.setRequest()).subscribe({
+    const request = this.form.getRawValue();
+    this.authService.signUpRequest(request).subscribe({
       next:(response)=>{
         this.messageService.add({
           key:'success',
@@ -67,17 +68,22 @@ export class UserSignupComponent {
           summary:'Signed In',
           life:3000,
           detail:response.message
-        })
+        });
+        this.form.reset()
+        this.submitting.set(false)
+        this.tokenService.setAccessToken(response.data.accessToken);
+        this.router.navigate(['/dashboard'])
       },
       error:(err)=>{
         this.submitting.set(false);
-        let errorData = err.error ;
-        if(errorData){
+        let errorData = err.error as GenericApiResponse<null> | null ;
+        const message = errorData?.message ?? 'Something went wrong'
+        if(errorData?.errors){
           this.messageService.add({
             key:'error',
             severity:'error',
             summary:'failed',
-            detail: errorData
+            detail: message
           })
         } else{
           this.messageService.add({
@@ -87,6 +93,7 @@ export class UserSignupComponent {
             detail:'Failed to signin'
           })
         }
+        this.submitting.set(false)
       }
     })
   }

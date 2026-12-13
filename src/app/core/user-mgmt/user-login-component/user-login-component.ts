@@ -3,10 +3,12 @@ import { EmailValidator, FormBuilder, ReactiveFormsModule, Validators } from '@a
 import { InputText, InputTextModule } from 'primeng/inputtext';
 import { ToastModule } from 'primeng/toast';
 import { FormGroupComponent } from '../../shared/form-group-component/form-group-component';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { MessageService } from 'primeng/api';
 import { AuthService } from '../../auth/auth-service';
 import { LoginRequest } from '../../auth/auth-model';
+import { GenericApiResponse } from '../../shared/api-response';
+import { TokenService } from '../../auth/token-service/token-service';
 
 @Component({
   selector: 'app-user-login-component',
@@ -25,6 +27,8 @@ export class UserLoginComponent {
   private messageService = inject(MessageService);
   private authService = inject(AuthService);
   private fb = inject(FormBuilder);
+  private router = inject(Router);
+  private tokenService = inject(TokenService);
 
   readonly loginForm = this.fb.nonNullable.group({
     email:['',[Validators.required, Validators.email]],
@@ -48,15 +52,21 @@ export class UserLoginComponent {
           life: 3000,
           detail: response.message
         })
+        if(response.status = '200'){
+         this.tokenService.setAccessToken(response.data.accessToken);
+        this.router.navigate(['/dashboard'])
+        }
+
       },
       error:(err)=>{
-        let errMessage = err.message
+        let errMessage = err.message as GenericApiResponse<null> | null;
+        const message = errMessage?.message ?? 'Something went wrong'
         if(errMessage){
             this.messageService.add({
               key:'error',
               severity:'error',
               summary:'failed',
-              detail:errMessage,
+              detail:message,
               life:3000
             })
         } else{

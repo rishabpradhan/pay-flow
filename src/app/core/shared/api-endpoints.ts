@@ -1,6 +1,6 @@
 export const Apiendpoints = {
-    login: 'api/v1/login',
-    signup: 'api/v1/signup',
-    refreshToken: 'api/v1/refresh-token',
-    logout: 'api/v1/logout'
+    login: 'api/v1/auth/login',
+    signup: 'api/v1/auth/signup',
+    refreshToken: 'api/v1/auth/refresh',
+    logout: 'api/v1/auth/logout'
 }

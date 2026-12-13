@@ -78,10 +78,10 @@ import { Router } from "@angular/router";
 
 let refresh$: Observable<string>| null = null;
 const AuthEndpoints = [
-  '/api/v1/login',
-  '/api/v1/signup',
-  '/api/v1/refresh-token',
-  '/api/v1/logout'
+  '/api/v1/auth/login',
+  '/api/v1/auth/signup',
+  '/api/v1/auth/refresh',
+  '/api/v1/auth/logout'
 ];
 const isAuthUrl = (url: string) => AuthEndpoints.some((u) => url.includes(u));
 
