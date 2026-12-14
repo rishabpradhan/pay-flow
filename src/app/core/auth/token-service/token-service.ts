@@ -21,7 +21,7 @@ export class TokenService{
     }
 
     isAuthenticated(): boolean{
-        return this.getAccessToken() ! ==null;
+        return this.getAccessToken() !== null;
     }
 
     

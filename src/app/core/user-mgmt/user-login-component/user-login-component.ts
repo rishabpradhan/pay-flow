@@ -46,16 +46,15 @@ export class UserLoginComponent {
     this.authService.loginRequest(request).subscribe({
       next:(response) =>{
         this.messageService.add({
-          key:'success',
           severity:'success',
           summary:'login successfull',
           life: 3000,
           detail: response.message
         })
-        if(response.status = '200'){
-         this.tokenService.setAccessToken(response.data.accessToken);
+      
+       this.tokenService.setAccessToken(response.data.accessToken);
         this.router.navigate(['/dashboard'])
-        }
+        
 
       },
       error:(err)=>{
